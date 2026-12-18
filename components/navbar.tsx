@@ -1,0 +1,7 @@
+"use client";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Menu, X, ArrowUpRight, Package2 } from "lucide-react";
+import { useState } from "react";
+const links=[{href:"/",label:"Overview"},{href:"/features",label:"Features"},{href:"/how-it-works",label:"How it works"},{href:"/security",label:"Security"},{href:"/pricing",label:"Plans"}];
+export function Navbar(){const pathname=usePathname();const [open,setOpen]=useState(false);return <header className="site-header"><nav className="nav-wrap"><Link href="/" className="brand"><span className="brand-mark"><Package2 size={19}/></span><span>hishora<span className="brand-dot">.</span></span></Link><div className="desktop-nav">{links.map(l=><Link key={l.href} href={l.href} className={pathname===l.href?"nav-link active":"nav-link"}>{l.label}</Link>)}</div><Link className="nav-cta" href="/features">Explore Hishora <ArrowUpRight size={15}/></Link><button className="mobile-toggle" onClick={()=>setOpen(!open)} aria-label="Toggle navigation">{open?<X/>:<Menu/>}</button></nav>{open&&<div className="mobile-menu">{links.map(l=><Link onClick={()=>setOpen(false)} key={l.href} href={l.href}>{l.label}</Link>)}</div>}</header>}
